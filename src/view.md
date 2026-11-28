@@ -2,7 +2,7 @@
 
 `src/view.js` turns a first-person camera from arrow-key and button input, and syncs it to the player.
 
-**Status: stub.** `src/view.js` is a hollow placeholder that exports the functions below and returns placeholder values. The interface tests in `test/view.test.js` fail against it. The behaviour is implemented in the build task, not here.
+**Status: implemented.** `src/view.js` exports the functions below. The interface tests in `test/view.test.js` pass.
 
 ## Exports
 
