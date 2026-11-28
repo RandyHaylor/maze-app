@@ -1,6 +1,6 @@
 # Maze scene (module M2)
 
-`src/maze-scene.js` builds a three.js scene for a maze. Status: placeholder stub. `buildMazeScene` returns `null` until the build task implements it.
+`src/maze-scene.js` builds a three.js scene for a maze. Status: implemented.
 
 ## Exports
 
@@ -15,8 +15,13 @@
 import { generateMaze } from './src/maze-grid.js';
 import { buildMazeScene } from './src/maze-scene.js';
 
-const scene = buildMazeScene(generateMaze(8)); // THREE.Scene once implemented; null for now
+const scene = buildMazeScene(generateMaze(8)); // THREE.Scene
 ```
+
+## Notes
+
+- The scene has no lights and no camera; the page that uses it adds them.
+- The grid size is not on the maze object, so `buildMazeScene` finds it by calling `maze.hasWall` until it throws a `RangeError`.
 
 ## Tests
 
@@ -24,4 +29,4 @@ const scene = buildMazeScene(generateMaze(8)); // THREE.Scene once implemented; 
 npm test
 ```
 
-- `test/maze-scene.test.js`: interface tests. They fail against the stub until M2 is built.
+- `test/maze-scene.test.js`: interface tests for this module.
