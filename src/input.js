@@ -8,14 +8,34 @@
 // One input module serves both the keyboard and the phone buttons.
 // No DOM or key-listener code belongs in this module.
 
-// Hollow stub: exists and is reachable, returns placeholder values, does not implement the mapping yet.
+// Each keyboard key and on-screen button name maps to the action it triggers.
+// Both key and button names share this table, so each pair drives the same action call.
+const BINDINGS = {
+  ArrowLeft: (actions) => actions.turn('left'),
+  turnLeft: (actions) => actions.turn('left'),
+  ArrowRight: (actions) => actions.turn('right'),
+  turnRight: (actions) => actions.turn('right'),
+  w: (actions) => actions.walkForward(),
+  walkForward: (actions) => actions.walkForward(),
+  s: (actions) => actions.back(),
+  a: (actions) => actions.sidestep('left'),
+  d: (actions) => actions.sidestep('right'),
+};
+
+// Runs the action bound to a name. Unmapped names do nothing.
+function runBinding(actions, name) {
+  if (Object.prototype.hasOwnProperty.call(BINDINGS, name)) {
+    BINDINGS[name](actions);
+  }
+}
+
 export function createInput(actions) {
   return {
     keyDown(key) {
-      return undefined;
+      runBinding(actions, key);
     },
     pressButton(name) {
-      return undefined;
+      runBinding(actions, name);
     },
   };
 }

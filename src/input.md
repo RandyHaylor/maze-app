@@ -2,7 +2,7 @@
 
 `src/input.js` maps arrow keys, W S A D and the on-screen buttons to the same actions. One input module serves both the keyboard and the phone buttons.
 
-**Status: hollow stub.** `src/input.js` exists and exports `createInput`, which returns placeholder values. The interface tests in `test/input.test.js` fail until the module is built.
+**Status: implemented.** `src/input.js` exports `createInput`, which maps keys and button names to the actions. The interface tests in `test/input.test.js` pass.
 
 ## Exports
 
