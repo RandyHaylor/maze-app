@@ -1,9 +1,20 @@
 <!doctype html>
-<!-- M7 page placeholder. The build task replaces this with the scene, the on-screen buttons and the README link. -->
+<!-- M7 page. Hollow stage: scene container, placeholder on-screen button, README link.
+     Open (VERIFY WITH USER:): whether three.js is vendored into the repo or loaded from a CDN. Not chosen yet, so no three.js is loaded and the scene is not drawn. -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>maze-app</title>
   </head>
-  <body></body>
+  <body>
+    <main id="scene" aria-label="maze scene">
+      <!-- Placeholder: the 3js scene goes here once the three.js loading choice is made. -->
+    </main>
+    <nav id="controls" aria-label="on-screen controls">
+      <!-- Placeholder: on-screen button set not yet specified. -->
+      <button type="button">Placeholder</button>
+    </nav>
+    <p><a href="README.md">README</a></p>
+  </body>
 </html>
