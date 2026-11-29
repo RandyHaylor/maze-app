@@ -195,6 +195,11 @@ class Cdp {
     await this.evaluate(`document.querySelector('[data-button="${name}"]').click()`);
   }
 
+  // Clicks the on-screen Arrow up ('up') or Arrow down ('down') button.
+  async tiltButton(direction) {
+    await this.evaluate(`document.querySelector('[data-tilt="${direction}"]').click()`);
+  }
+
   // Waits for two animation frames so the picture shows the last key press (the page renders in its animation loop).
   async screenshot() {
     await this.evaluate('new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
@@ -310,6 +315,22 @@ describe('M7 page in headless Chromium', { skip: CHROME ? false : 'no Chromium f
     assert.notEqual(tilted, start, 'ArrowUp should tilt the view');
     await cdp.key('ArrowDown');
     assert.equal(await cdp.screenshot(), start, 'ArrowDown should tilt the view back');
+    assert.deepEqual(cdp.errors(), [], 'the page should raise no errors');
+  });
+
+  it('on-screen Arrow up and Arrow down buttons tilt the view up and back down', async () => {
+    await load();
+    const start = await cdp.screenshot();
+    await cdp.tiltButton('up');
+    const tilted = await cdp.screenshot();
+    assert.notEqual(tilted, start, 'the Arrow up button should tilt the view');
+    await cdp.tiltButton('down');
+    assert.equal(await cdp.screenshot(), start, 'the Arrow down button should tilt the view back');
+    await cdp.tiltButton('down');
+    const tiltedDown = await cdp.screenshot();
+    assert.notEqual(tiltedDown, start, 'the Arrow down button should tilt the view down');
+    await cdp.tiltButton('up');
+    assert.equal(await cdp.screenshot(), start, 'the Arrow up button should tilt the view back');
     assert.deepEqual(cdp.errors(), [], 'the page should raise no errors');
   });
 
