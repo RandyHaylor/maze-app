@@ -1,3 +1,5 @@
+**Play the live demo:** https://randyhaylor.github.io/maze-app/
+
 # maze-app
 
 A 3js 3D maze app: a playable proof of concept on phone via GitHub Pages.
